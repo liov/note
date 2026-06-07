@@ -1,7 +1,5 @@
 package leetcode
 
-import "test/leetcode"
-
 /*
 1446. 连续字符
 给你一个字符串 s ，字符串的「能量」定义为：只包含一种字符的最长非空子字符串的长度。
@@ -45,9 +43,9 @@ func maxPower(s string) int {
 		if s[i] == s[i-1] {
 			tmp++
 		} else {
-			ans = leetcode.max(ans, tmp)
+			ans = max(ans, tmp)
 			tmp = 1
 		}
 	}
-	return leetcode.max(ans, tmp)
+	return max(ans, tmp)
 }

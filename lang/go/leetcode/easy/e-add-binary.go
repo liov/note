@@ -3,8 +3,6 @@ package leetcode
 import (
 	"bytes"
 	"slices"
-
-	stringsx "github.com/hopeio/gox/strings"
 )
 
 /*
@@ -71,5 +69,5 @@ func addBinary(a string, b string) string {
 		ret.WriteByte('1')
 	}
 	slices.Reverse(ret.Bytes())
-	return stringsx.FromBytes(ret.Bytes())
+	return string(ret.Bytes())
 }

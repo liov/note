@@ -2,7 +2,6 @@ package leetcode
 
 import (
 	"container/heap"
-	"test/leetcode"
 )
 
 /*
@@ -90,7 +89,7 @@ func trapRainWater2(heightMap [][]int) (ans int) {
 	maxHeight := 0
 	for _, row := range heightMap {
 		for _, h := range row {
-			maxHeight = leetcode.max(maxHeight, h)
+			maxHeight =max(maxHeight, h)
 		}
 	}
 
@@ -120,7 +119,7 @@ func trapRainWater2(heightMap [][]int) (ans int) {
 		for i := 0; i < 4; i++ {
 			nx, ny := x+dirs[i], y+dirs[i+1]
 			if 0 <= nx && nx < m && 0 <= ny && ny < n && water[nx][ny] > water[x][y] && water[nx][ny] > heightMap[nx][ny] {
-				water[nx][ny] = leetcode.max(water[x][y], heightMap[nx][ny])
+				water[nx][ny] =max(water[x][y], heightMap[nx][ny])
 				q = append(q, pair{nx, ny})
 			}
 		}
@@ -164,7 +163,7 @@ func trapRainWater3(heightMap [][]int) (ans int) {
 					ans += cur.h - heightMap[nx][ny]
 				}
 				vis[nx][ny] = true
-				heap.Push(h, cell{leetcode.max(heightMap[nx][ny], cur.h), nx, ny})
+				heap.Push(h, cell{max(heightMap[nx][ny], cur.h), nx, ny})
 			}
 		}
 	}

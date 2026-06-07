@@ -5,7 +5,6 @@ import (
 
 	"slices"
 
-	stringsx "github.com/hopeio/gox/strings"
 )
 
 /*
@@ -58,5 +57,5 @@ func addStrings(num1 string, num2 string) string {
 		ret.WriteByte('1')
 	}
 	slices.Reverse(ret.Bytes())
-	return stringsx.FromBytes(ret.Bytes())
+	return string(ret.Bytes())
 }

@@ -18,10 +18,6 @@ type Log struct {
 func main() {
 	config := duckdb.Config{
 		DSN:         "./duck.db?access_mode=READ_WRITE&threads=4",
-		Path:        "",
-		AccessMode:  "",
-		Threads:     0,
-		BootQueries: nil,
 	}
 	db, err := config.Build()
 	if err != nil {
